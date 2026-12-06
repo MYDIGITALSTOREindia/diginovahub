@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiNovaHub | Digital Store</title>
+<style>
+:root{--navy:#14284d;--blue:#315fcb;--light:#eef3ff;--ink:#20283a;--muted:#667085}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f8fc;color:var(--ink)}
+header{background:linear-gradient(135deg,#14284d,#315fcb);color:white;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:30px}.brand p{margin:7px 0 0;color:#e0e8ff}
+select{padding:9px;border-radius:8px;border:1px solid #ccd4e5;background:white}
+nav{background:#0e1e3b;padding:13px 5%;display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{padding:55px 5%;background:linear-gradient(120deg,#eaf0ff,#fff);text-align:center}
+.hero h2{font-size:clamp(28px,5vw,42px);margin:0 0 12px}.hero p{color:var(--muted);font-size:18px}
+.btn{background:var(--blue);color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#e7edff;color:#234a9f}
+.wrap{max-width:1100px;margin:30px auto;padding:0 18px}
+h2.section{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #152c5010;border:1px solid #e7ebf3}
+.card h3{margin-top:0}.price{font-size:25px;font-weight:bold;color:var(--blue)}
+.tag{display:inline-block;background:#edf2ff;color:#315fcb;padding:5px 9px;border-radius:20px;font-size:12px}
+.info{background:#fff8e8;border:1px solid #f0dfb6;border-radius:12px;padding:15px;color:#6c5422}
+#adminPanel{display:none}
+input{padding:11px;border:1px solid #ccd4e5;border-radius:8px;width:100%;margin:7px 0 14px}
+footer{background:#14284d;color:white;text-align:center;padding:25px;margin-top:45px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>DigiNovaHub</h1><p id="tagline">आपका डिजिटल स्टोर — PDF, ई-बुक और ऑनलाइन सेवाएँ</p></div>
+  <label>Language:
+    <select id="language" onchange="changeLanguage()"><option value="hi">हिंदी</option><option value="en">English</option></select>
+  </label>
+</header>
+<nav><a href="#home" id="navHome">होम</a><a href="#products" id="navProducts">प्रोडक्ट</a><a href="#services" id="navServices">सेवाएँ</a><a href="#admin" id="navAdmin">एडमिन</a></nav>
+<section class="hero" id="home">
+  <h2 id="heroTitle">आपकी डिजिटल दुनिया में स्वागत है</h2>
+  <p id="heroText">PDF, E-Books, Notes और डिजिटल सेवाएँ — एक ही जगह</p>
+  <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" id="explore">स्टोर देखें</button>
+</section>
+<main class="wrap">
+  <section id="products">
+    <h2 class="section" id="productsTitle">डिजिटल प्रोडक्ट</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">PDF</span><h3 id="productName">Caste Certificate COI</h3>
+        <p id="productDescription">डिजिटल PDF प्रोडक्ट</p>
+        <div class="price">₹<span id="price">20</span></div>
+        <p><button class="btn" onclick="buy()" id="buyButton">खरीदें</button></p>
+        <small id="buyNote">पेमेंट सुविधा अभी डेमो मोड में है।</small>
+      </article>
+      <article class="card"><span class="tag">Coming Soon</span><h3>eBooks & Notes</h3><p>ई-बुक, पढ़ाई के नोट्स और अन्य डिजिटल सामग्री जल्द जोड़ी जाएगी।</p></article>
+      <article class="card"><span class="tag">Digital Services</span><h3>Online Services</h3><p>डिजिटल फॉर्म, दस्तावेज़ सहायता और अन्य ऑनलाइन सेवाएँ।</p></article>
+    </div>
+  </section>
+  <section id="services" style="margin-top:35px">
+    <h2 class="section" id="servicesTitle">हमारी सेवाएँ</h2>
+    <div class="card"><p id="servicesText">यह स्टोर आगे PDF, ई-बुक, नोट्स, डिजिटल डाउनलोड और ऑनलाइन सेवाओं के लिए बढ़ाया जा सकता है।</p></div>
+  </section>
+  <section id="admin" style="margin-top:35px">
+    <h2 class="section" id="adminTitle">Admin Panel (Demo)</h2>
+    <button class="btn secondary" onclick="adminLogin()" id="adminLoginButton">एडमिन खोलें</button>
+    <div class="card" id="adminPanel">
+      <label>Product Name / प्रोडक्ट नाम</label><input id="editName" value="Caste Certificate COI">
+      <label>Price in ₹ / कीमत</label><input id="editPrice" type="number" min="0" value="20">
+      <button class="btn" onclick="updateProduct()">Update / अपडेट करें</button>
+      <p class="info">यह केवल फ्रंट-एंड डेमो है। बदलाव इसी ब्राउज़र में दिखते हैं; असली सुरक्षित Admin Panel के लिए सर्वर/डेटाबेस चाहिए।</p>
+    </div>
+  </section>
+  <p class="info" style="margin-top:25px">महत्वपूर्ण: अभी यह वेबसाइट डेमो है। लाइव पेमेंट, ग्राहक लॉगिन, सुरक्षित PDF एक्सेस और ऑर्डर मैनेजमेंट इसमें अभी जुड़े नहीं हैं।</p>
+</main>
+<footer><strong>DigiNovaHub</strong><p id="footerText">PDF • eBooks • Digital Products • Online Services</p><small style="color:#dce5ff">© 2026 DigiNovaHub</small></footer>
+<script>
+const translations={
+hi:{tagline:"आपका डिजिटल स्टोर — PDF, ई-बुक और ऑनलाइन सेवाएँ",navHome:"होम",navProducts:"प्रोडक्ट",navServices:"सेवाएँ",navAdmin:"एडमिन",heroTitle:"आपकी डिजिटल दुनिया में स्वागत है",heroText:"PDF, E-Books, Notes और डिजिटल सेवाएँ — एक ही जगह",explore:"स्टोर देखें",productsTitle:"डिजिटल प्रोडक्ट",productDescription:"डिजिटल PDF प्रोडक्ट",buyButton:"खरीदें",buyNote:"पेमेंट सुविधा अभी डेमो मोड में है।",servicesTitle:"हमारी सेवाएँ",servicesText:"यह स्टोर आगे PDF, ई-बुक, नोट्स, डिजिटल डाउनलोड और ऑनलाइन सेवाओं के लिए बढ़ाया जा सकता है।",adminTitle:"Admin Panel (Demo)",adminLoginButton:"एडमिन खोलें"},
+en:{tagline:"Your digital store for PDFs, eBooks and online services",navHome:"Home",navProducts:"Products",navServices:"Services",navAdmin:"Admin",heroTitle:"Welcome to your digital world",heroText:"PDFs, eBooks, notes and digital services — all in one place",explore:"Explore Store",productsTitle:"Digital Products",productDescription:"Digital PDF product",buyButton:"Buy Now",buyNote:"Payments are currently in demo mode.",servicesTitle:"Our Services",servicesText:"This store can grow to include PDFs, eBooks, notes, digital downloads and online services.",adminTitle:"Admin Panel (Demo)",adminLoginButton:"Open Admin"}
+};
+function changeLanguage(){let t=translations[document.getElementById('language').value;for(let id in t){let el=document.getElementById(id);if(el)el.textContent=t[id];}}
+function buy(){alert("Demo only: Live payment checkout is not connected yet.");}
+function adminLogin(){let p=prompt("Demo admin password:");if(p==="admin123"){document.getElementById("adminPanel").style.display="block";}else alert("Incorrect password");}
+function updateProduct(){let n=document.getElementById("editName").value,p=document.getElementById("editPrice").value;if(!n||p===""){alert("Name and price required");return;}document.getElementById("productName").textContent=n;document.getElementById("price").textContent=p;alert("Updated in this demo browser session.");}
+</script>
+</body>
+</html>
